@@ -3,7 +3,12 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # Nombre propio de cookie: este sistema comparte dominio (tic.matmor.unam.mx) con otros
+    # sistemas (SIA, Informe-plan, etc.) que también usan PHPSESSID con path=/ por default,
+    # y el navegador solo guarda una cookie por nombre para todo el dominio — así que sin esto
+    # cada sistema pisa la sesión de los demás.
+    session:
+        name: TARJETAS_PRESTAMO_SESS
 
     #esi: true
     #fragments: true
